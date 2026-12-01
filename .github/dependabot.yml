@@ -4,6 +4,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Only propose releases at least two weeks old, as PlainBytes pins require.
+    cooldown:
+      default-days: 14
     commit-message:
       prefix: deps
     groups:
@@ -15,6 +18,15 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    cooldown:
+      default-days: 14
+    ignore:
+      # @astrojs/check supports TypeScript 5 and 6 only; lift once it accepts 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # The site runs on Node 24 (.nvmrc); keep its types on the same major.
+      - dependency-name: "@types/node"
+        versions: [">=25"]
     commit-message:
       prefix: deps
     groups:
