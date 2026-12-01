@@ -1,0 +1,7 @@
+# gitleaks: the default rules, plus one known false positive.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "plainbytes-style vendor manifest: SHA-256 hashes of the vendored files, not secrets"
+paths = ['''(^|/)\.plainbytes-style\.json$''']
