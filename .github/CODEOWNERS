@@ -1,0 +1,3 @@
+# Requests a review from the maintainers team on every pull request.
+# The ruleset doesn't require their approval, so a sole maintainer can still merge.
+* @PlainBytes/maintainers

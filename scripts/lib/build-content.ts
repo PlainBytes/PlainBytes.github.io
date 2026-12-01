@@ -51,7 +51,10 @@ export async function buildProjectContent(entry: ProjectEntry, source: Source, o
   const { repo, slug } = entry;
   const log = opts.log ?? (() => {});
 
-  const releases0 = (await source.releases(repo)).filter((r) => !r.draft && !r.prerelease);
+  // Newest first by publish date: the API lists by creation, which can differ.
+  const releases0 = (await source.releases(repo))
+    .filter((r) => !r.draft && !r.prerelease)
+    .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at));
   if (releases0.length === 0) throw new Error(`${repo}: no published releases; the site needs at least one`);
   const tag = releases0[0].tag_name;
   const at = `${repo}@${tag}`;

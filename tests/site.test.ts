@@ -73,8 +73,8 @@ test('overview shows install line and README without its title', () => {
   assert.match(page('plain/index.html'), /dotnet add package PlainBytes\.Plain/);
 });
 
-test('landing lists projects in order with about section', () => {
+test('landing lists projects in order, with no about section or intro', () => {
   const html = page('index.html');
   assert.ok(html.indexOf('>Demo<') < html.indexOf('>Plain<'));
-  assert.match(html, /id="about"/);
+  assert.doesNotMatch(html, /id="about"|href="[^"]*#about"|hero__intro/);
 });

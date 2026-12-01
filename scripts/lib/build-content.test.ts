@@ -44,6 +44,14 @@ test('writes project.json with latest v2.0.0 and two releases', async () => {
   assert.match(readme, /href="\/demo\/docs\/getting-started\/#install"/);
 });
 
+test('latest is the newest by published date, whatever the API order', async () => {
+  const shuffled: Source = { ...source, releases: async (r) => (await source.releases(r)).slice().reverse(),
+    defaultBranch: (r) => source.defaultBranch(r), file: (r, p, ref) => source.file(r, p, ref) };
+  const p = await buildProjectContent(demo, shuffled, dirs());
+  assert.equal(p.latest.tag, 'v2.0.0');
+  assert.deepEqual(p.releases.map((r) => r.tag), ['v2.0.0', 'v1.0.0']);
+});
+
 test('docs pages in manifest order with titles', async () => {
   const opts = dirs();
   const p = await buildProjectContent(demo, source, opts);

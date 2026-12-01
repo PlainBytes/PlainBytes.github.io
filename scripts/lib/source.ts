@@ -12,7 +12,7 @@ export type RawRelease = {
 };
 
 export interface Source {
-  /** All releases, API order (newest first). */
+  /** All releases, in API order; callers sort by published_at. */
   releases(repo: string): Promise<RawRelease[]>;
   defaultBranch(repo: string): Promise<string>;
   /** File contents at ref, or null when it doesn't exist. */

@@ -1,13 +1,15 @@
 name: CI
 
 on:
+  push:
+    branches: [main]
   pull_request:
 
 permissions:
   contents: read
 
 jobs:
-  build:
+  node:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -16,8 +18,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
+      - run: npm run --if-present typecheck
+      - run: npm run --if-present lint
       - run: npm test
+      # Project-specific: builds against every project's latest release, so a project without one fails here first.
       - name: Build with live project data
         run: npm run build
         env:

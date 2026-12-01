@@ -22,8 +22,8 @@ const readme = readHtml(slug, 'readme.html');
     <div class="overview__actions">
       {project.docs.length > 0 && <Button href={url(`${slug}/docs/`)} variant="primary">Read the docs</Button>}
       {!manifest.install && <Button href={latest.url} variant={project.docs.length > 0 ? 'secondary' : 'primary'}>Download {latest.tag}</Button>}
-      <Button href={url(`${slug}/changelog/`)} variant="secondary">Changelog</Button>
-      {pkg && <Button href={pkg} variant="secondary">{manifest.package?.registry === 'nuget' ? 'NuGet' : 'npm'}</Button>}
+      <Button href={url(`${slug}/changelog/`)} variant="secondary">Read the changelog</Button>
+      {pkg && <Button href={pkg} variant="secondary">View on {manifest.package?.registry === 'nuget' ? 'NuGet' : 'npm'}</Button>}
       <Button href={`https://github.com/${project.repo}`} variant="ghost">View on GitHub</Button>
     </div>
     {readme && <article class="prose" set:html={readme} />}

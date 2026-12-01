@@ -27,3 +27,6 @@
     install: dotnet add package PlainBytes.System.Extensions
     package: { registry: nuget, id: PlainBytes.System.Extensions }
     mark: site:marks/system-extensions.png
+
+- repo: PlainBytes/PlainBytes.Marketplace
+  slug: marketplace
