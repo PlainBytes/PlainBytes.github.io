@@ -1,4 +1,4 @@
-/* PlainBytes components, from the style guide (components/bundle.css). Fonts load in Base.astro. */
+/* plainbytes-style v0.1.0 — generated, do not edit. PlainBytes components; load after tokens.css. Fonts: Archivo 400-700, JetBrains Mono 400/500. */
 /* PlainBytes component styles. Every value comes from tokens.css. */
 /* Chamfers: horizontal run = --chamfer-*, vertical drop = run x --slope (30deg, the logo's hexagon). */
 
