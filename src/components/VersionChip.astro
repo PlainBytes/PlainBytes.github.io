@@ -1,0 +1,5 @@
+---
+interface Props { tag: string; latest?: boolean }
+const { tag, latest = false } = Astro.props;
+---
+<span class="pb-version"><span class="pb-version__num">{tag}</span>{latest && <span class="pb-version__latest">Latest</span>}</span>

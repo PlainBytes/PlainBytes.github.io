@@ -1,0 +1,55 @@
+/* PlainBytes design tokens (light and dark). */
+:root {
+  color-scheme: light dark;
+  --surface: #ffffff;
+  --surface-sunken: #f4f3f8;
+  --ink: #14121f;
+  --ink-muted: #5c5970;
+  --line: #dedcea;
+  --line-strong: #8b88a3;
+  --indigo: #5039f2;
+  --on-indigo: #ffffff;
+  --magenta: #bd00ad;
+  --on-magenta: #ffffff;
+  --logo-indigo: #5039f2;
+  --logo-magenta: #bd00ad;
+  --signal-ok: #16794a;
+  --signal-fail: #b4380a;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --radius-0: 0;
+  --radius-1: 2px;
+  --chamfer-s: 8px;
+  --chamfer-m: 14px;
+  --chamfer-l: 28px;
+  --angle-edge: 30deg;
+  --slope: 0.577;
+  --hairline: 1px;
+  --focus-width: 2px;
+  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #0f0e17;
+    --surface-sunken: #191826;
+    --ink: #ece9f7;
+    --ink-muted: #a7a3bf;
+    --line: #2c2a42;
+    --line-strong: #6e6a8a;
+    --indigo: #8c7dff;
+    --on-indigo: #0f0e17;
+    --magenta: #f25ce4;
+    --on-magenta: #0f0e17;
+    --signal-ok: #4fd18b;
+    --signal-fail: #ff8a5c;
+  }
+}

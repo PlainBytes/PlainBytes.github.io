@@ -1,0 +1,32 @@
+---
+import { packageUrl } from '../../scripts/lib/manifest.ts';
+import { formatDate } from '../../scripts/lib/releases.ts';
+import type { ProjectSummary } from '../lib/content.ts';
+import { url } from '../lib/url.ts';
+import VersionChip from './VersionChip.astro';
+
+interface Props { project: ProjectSummary }
+const { project } = Astro.props;
+const { manifest, latest } = project;
+const pkg = packageUrl(manifest.package);
+---
+<article class="pb-card">
+  <div class="pb-card__in">
+    <div class="pb-card__top">
+      <img class="pb-card__mark" src={url(project.markUrl ?? 'logo.png')} alt="" width="40" height="40" />
+      <h3 class="pb-card__name"><a href={url(`${project.slug}/`)}>{manifest.name}</a></h3>
+    </div>
+    <p class="pb-card__desc">{manifest.summary}</p>
+    <div class="pb-card__meta">
+      {manifest.language && <span class="pb-card__lang"><span class="pb-rhombus"></span>{manifest.language}</span>}
+      <VersionChip tag={latest.tag} />
+      <span>{formatDate(latest.date)}</span>
+    </div>
+    <nav class="pb-card__links" aria-label={`${manifest.name} links`}>
+      {project.hasDocs && <a href={url(`${project.slug}/docs/`)}>Docs</a>}
+      <a href={url(`${project.slug}/changelog/`)}>Changelog</a>
+      {pkg && <a href={pkg}>{manifest.package?.registry === 'nuget' ? 'NuGet' : 'npm'}</a>}
+      <a href={`https://github.com/${project.repo}`}>GitHub</a>
+    </nav>
+  </div>
+</article>

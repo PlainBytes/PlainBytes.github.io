@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display name"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "One sentence describing the project"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 1
+    },
+    "install": {
+      "description": "One shell line",
+      "type": "string",
+      "minLength": 1
+    },
+    "package": {
+      "type": "object",
+      "properties": {
+        "registry": {
+          "type": "string",
+          "enum": [
+            "nuget",
+            "npm"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "registry",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "mark": {
+      "description": "Repo path to a square project mark",
+      "type": "string",
+      "minLength": 1
+    },
+    "docs": {
+      "description": "Docs pages in sidebar order; only these are published",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "name",
+    "summary"
+  ],
+  "additionalProperties": false,
+  "title": "PlainBytes project manifest (plainbytes.yml)"
+}

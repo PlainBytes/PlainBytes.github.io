@@ -1,0 +1,11 @@
+name: Demo
+summary: A fixture project with a manifest and docs.
+language: TypeScript
+install: npm install @plainbytes/demo
+package: { registry: npm, id: "@plainbytes/demo" }
+mark: assets/mark.png
+docs:
+  - docs/index.md
+  - docs/getting-started.md
+  - path: docs/guides/advanced.md
+    title: Advanced use

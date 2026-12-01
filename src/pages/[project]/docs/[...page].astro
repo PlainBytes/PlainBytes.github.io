@@ -1,0 +1,32 @@
+---
+import DocsNav from '../../../components/DocsNav.astro';
+import DocsPager from '../../../components/DocsPager.astro';
+import Project from '../../../layouts/Project.astro';
+import { loadProject, loadProjects, readHtml } from '../../../lib/content.ts';
+
+export function getStaticPaths() {
+  return loadProjects().flatMap((summary) =>
+    loadProject(summary.slug).docs.map((d) => ({
+      params: { project: summary.slug, page: d.path || undefined },
+      props: { path: d.path },
+    })));
+}
+
+const { path } = Astro.props as { path: string };
+const project = loadProject(Astro.params.project);
+const doc = project.docs.find((d) => d.path === path)!;
+const html = readHtml(project.slug, `docs/${path || 'index'}.html`);
+---
+<Project project={project} current="docs" title={`${doc.title} · ${project.manifest.name} docs · PlainBytes`}>
+  <div class="docs wrap">
+    <DocsNav project={project} currentPath={path} />
+    <div>
+      <article class="prose" set:html={html} />
+      <DocsPager project={project} currentPath={path} />
+      <p class="docs-note">
+        <span>Docs for {project.latest.tag}</span>
+        <a href={doc.editUrl}>Edit on GitHub</a>
+      </p>
+    </div>
+  </div>
+</Project>

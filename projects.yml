@@ -1,0 +1,29 @@
+# Projects shown on the site, in display order.
+# `fallback` is used only while the project has no plainbytes.yml at its latest release tag.
+# It follows the same schema (templates/plainbytes.schema.json). A manifest in the repo wins completely.
+
+- repo: PlainBytes/whip-hand
+  slug: whip-hand
+  fallback:
+    name: whip-hand
+    summary: Structured, repeatable AI workflows. Build the flow that you want.
+    language: TypeScript · Rust
+
+- repo: PlainBytes/PlainBytes.Mediation
+  slug: mediation
+  fallback:
+    name: Mediation
+    summary: Yet another mediator implementation, kept simple, open and free.
+    language: C#
+    install: dotnet add package PlainBytes.Mediation.Mediator
+    package: { registry: nuget, id: PlainBytes.Mediation.Mediator }
+
+- repo: PlainBytes/PlainBytes.System.Extensions
+  slug: system-extensions
+  fallback:
+    name: System.Extensions
+    summary: Extension methods for the BCL that make everyday code shorter.
+    language: C#
+    install: dotnet add package PlainBytes.System.Extensions
+    package: { registry: nuget, id: PlainBytes.System.Extensions }
+    mark: site:marks/system-extensions.png

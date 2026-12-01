@@ -1,0 +1,17 @@
+---
+import ReleaseEntry from '../../components/ReleaseEntry.astro';
+import Project from '../../layouts/Project.astro';
+import { loadProject, loadProjects } from '../../lib/content.ts';
+
+export function getStaticPaths() {
+  return loadProjects().map((p) => ({ params: { project: p.slug } }));
+}
+
+const project = loadProject(Astro.params.project);
+---
+<Project project={project} current="changelog" title={`Changelog · ${project.manifest.name} · PlainBytes`}>
+  <div class="changelog wrap">
+    <h1 class="section-title">Changelog</h1>
+    {project.releases.map((r, i) => <ReleaseEntry release={r} latest={i === 0} />)}
+  </div>
+</Project>

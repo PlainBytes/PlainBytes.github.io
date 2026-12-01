@@ -1,0 +1,17 @@
+---
+import type { ProjectContent } from '../lib/content.ts';
+import { url } from '../lib/url.ts';
+
+interface Props { project: ProjectContent; currentPath: string }
+const { project, currentPath } = Astro.props;
+const i = project.docs.findIndex((d) => d.path === currentPath);
+const prev = project.docs[i - 1];
+const next = project.docs[i + 1];
+const href = (path: string) => url(path ? `${project.slug}/docs/${path}/` : `${project.slug}/docs/`);
+---
+{(prev || next) && (
+  <nav class="docs-pager" aria-label="Previous and next page">
+    {prev ? <a class="docs-pager__prev" rel="prev" href={href(prev.path)}><span>Previous</span>{prev.title}</a> : <span />}
+    {next && <a class="docs-pager__next" rel="next" href={href(next.path)}><span>Next</span>{next.title}</a>}
+  </nav>
+)}

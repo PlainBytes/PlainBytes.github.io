@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.content/
+public/_projects/
+.env
+.superpowers/
+.claude/
+docs/superpowers/

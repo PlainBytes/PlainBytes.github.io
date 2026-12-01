@@ -1,0 +1,14 @@
+---
+import { url } from '../lib/url.ts';
+
+interface Props { current?: 'projects' | 'about' }
+const { current } = Astro.props;
+---
+<header class="pb-header wrap">
+  <a class="pb-header__brand" href={url('')}><img src={url('logo.png')} alt="" width="30" height="30" />PlainBytes</a>
+  <nav aria-label="Site">
+    <a href={url('#projects')} aria-current={current === 'projects' ? 'page' : undefined}>Projects</a>
+    <a href={url('#about')} aria-current={current === 'about' ? 'page' : undefined}>About</a>
+    <a href="https://github.com/PlainBytes">GitHub</a>
+  </nav>
+</header>

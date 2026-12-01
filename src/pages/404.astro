@@ -1,0 +1,12 @@
+---
+import Button from '../components/Button.astro';
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url.ts';
+---
+<Base title="Page not found · PlainBytes">
+  <section class="notfound wrap">
+    <h1 class="title">This page doesn't exist.</h1>
+    <p>It may have moved when a project was renamed or its docs were reorganised.</p>
+    <Button href={url('')} variant="primary">Go to the home page</Button>
+  </section>
+</Base>

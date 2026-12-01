@@ -1,0 +1,34 @@
+---
+import { formatDate } from '../../scripts/lib/releases.ts';
+import VersionChip from '../components/VersionChip.astro';
+import type { ProjectContent } from '../lib/content.ts';
+import { url } from '../lib/url.ts';
+import Base from './Base.astro';
+
+interface Props { project: ProjectContent; current: 'overview' | 'docs' | 'changelog'; title: string }
+const { project, current, title } = Astro.props;
+const { manifest, latest, slug } = project;
+const tabs = [
+  { id: 'overview', label: 'Overview', href: url(`${slug}/`) },
+  ...(project.docs.length ? [{ id: 'docs', label: 'Docs', href: url(`${slug}/docs/`) }] : []),
+  { id: 'changelog', label: 'Changelog', href: url(`${slug}/changelog/`) },
+];
+---
+<Base title={title} description={manifest.summary}>
+  <div class="project-head wrap">
+    <img class="project-head__mark" src={url(project.markUrl ?? 'logo.png')} alt="" width="56" height="56" />
+    <div class="project-head__text">
+      <p class="project-head__name"><a href={url(`${slug}/`)}>{manifest.name}</a></p>
+      <p class="project-head__meta">
+        <VersionChip tag={latest.tag} />
+        <span>Released {formatDate(latest.date)}</span>
+        {manifest.language && <span class="pb-card__lang"><span class="pb-rhombus"></span>{manifest.language}</span>}
+      </p>
+    </div>
+  </div>
+  <nav class="project-tabs wrap" aria-label={`${manifest.name} sections`}>
+    {tabs.map((t) => <a href={t.href} aria-current={t.id === current ? 'page' : undefined}>{t.label}</a>)}
+    <a href={`https://github.com/${project.repo}`}>GitHub</a>
+  </nav>
+  <slot />
+</Base>

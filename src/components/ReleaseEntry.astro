@@ -1,0 +1,22 @@
+---
+import { formatDate } from '../../scripts/lib/releases.ts';
+import type { Release } from '../lib/content.ts';
+import VersionChip from './VersionChip.astro';
+
+interface Props { release: Release; latest: boolean }
+const { release, latest } = Astro.props;
+---
+<section class="pb-release" id={release.tag}>
+  <div class="pb-release__when">
+    <VersionChip tag={release.tag} latest={latest} />
+    <time class="pb-release__date" datetime={release.date}>{formatDate(release.date)}</time>
+  </div>
+  <div class="pb-release__body">
+    {release.name && <h3>{release.name}</h3>}
+    <div class="prose" set:html={release.html} />
+    <p class="pb-release__links">
+      <a href={release.url}>Release on GitHub</a>
+      {release.compareUrl && <a href={release.compareUrl}>Compare with previous</a>}
+    </p>
+  </div>
+</section>

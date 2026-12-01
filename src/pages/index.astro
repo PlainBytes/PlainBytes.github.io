@@ -1,0 +1,23 @@
+---
+import ProjectCard from '../components/ProjectCard.astro';
+import Base from '../layouts/Base.astro';
+import { loadProjects } from '../lib/content.ts';
+import { Content as About, frontmatter } from '../content/site.md';
+
+const projects = loadProjects();
+---
+<Base title="PlainBytes" description={frontmatter.intro}>
+  <section class="hero wrap">
+    <div class="hero__band" aria-hidden="true"></div>
+    <h1 class="display">{frontmatter.title}</h1>
+    <p class="hero__intro">{frontmatter.intro}</p>
+  </section>
+  <section class="section wrap" id="projects" aria-labelledby="projects-title">
+    <h2 class="section-title" id="projects-title">Projects</h2>
+    <div class="grid">{projects.map((p) => <ProjectCard project={p} />)}</div>
+  </section>
+  <section class="section about wrap" id="about" aria-labelledby="about-title">
+    <h2 class="section-title" id="about-title">About PlainBytes</h2>
+    <div class="prose"><About /></div>
+  </section>
+</Base>

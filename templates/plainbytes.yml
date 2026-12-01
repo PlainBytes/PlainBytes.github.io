@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/PlainBytes/PlainBytes.github.io/main/templates/plainbytes.schema.json
+#
+# plainbytes.yml: how this project appears on https://plainbytes.github.io
+# Put it at the repo root. The site reads it at the latest release tag,
+# so changes show up with the next release.
+
+# Required
+name: Mediation                     # display name
+summary: A mediator with no runtime reflection and no hidden pipeline.   # one sentence
+
+# Optional
+language: C#                        # shown on the card, e.g. "TypeScript · Rust"
+install: dotnet add package PlainBytes.Mediation.Mediator   # one shell line
+package:
+  registry: nuget                   # nuget | npm
+  id: PlainBytes.Mediation.Mediator
+mark: assets/mark.png               # repo path to a square project mark (PNG or SVG)
+
+# Docs pages, in sidebar order. Only these files are published.
+# The first one is the docs landing page.
+docs:
+  - docs/index.md                   # what it is and why
+  - docs/getting-started.md         # install and the smallest working example
+  - path: docs/guides/pipelines.md
+    title: Pipelines                # optional; defaults to the page's first "# " heading

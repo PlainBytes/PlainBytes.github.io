@@ -1,0 +1,15 @@
+---
+import type { ProjectContent } from '../lib/content.ts';
+import { url } from '../lib/url.ts';
+
+interface Props { project: ProjectContent; currentPath: string }
+const { project, currentPath } = Astro.props;
+const href = (path: string) => url(path ? `${project.slug}/docs/${path}/` : `${project.slug}/docs/`);
+---
+<nav class="docs-nav" aria-label="Docs">
+  <ul>
+    {project.docs.map((d) => (
+      <li><a href={href(d.path)} aria-current={d.path === currentPath ? 'page' : undefined}>{d.title}</a></li>
+    ))}
+  </ul>
+</nav>

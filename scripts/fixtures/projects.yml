@@ -1,0 +1,11 @@
+# Fixture projects for tests and `npm run dev:fixtures`. Read by FixtureSource from scripts/fixtures/<name>/.
+- repo: PlainBytes/demo
+  slug: demo
+- repo: PlainBytes/plain
+  slug: plain
+  fallback:
+    name: Plain
+    summary: A fixture project with no manifest, shown from its fallback.
+    language: C#
+    install: dotnet add package PlainBytes.Plain
+    package: { registry: nuget, id: PlainBytes.Plain }
