@@ -78,3 +78,11 @@ test('landing lists projects in order, with no about section or intro', () => {
   assert.ok(html.indexOf('>Demo<') < html.indexOf('>Plain<'));
   assert.doesNotMatch(html, /id="about"|href="[^"]*#about"|hero__intro/);
 });
+
+test('project site is linked from the card, the tabs and the overview', () => {
+  const demo = page('demo/index.html');
+  assert.match(demo, /class="project-tabs[^"]*"[\s\S]*?<a href="https:\/\/example\.com\/demo\/">Playground<\/a>[\s\S]*?<\/nav>/);
+  assert.match(demo, /<a class="pb-btn[^"]*"[^>]*href="https:\/\/example\.com\/demo\/"|href="https:\/\/example\.com\/demo\/"[^>]*class="pb-btn/);
+  assert.match(page('index.html'), /pb-card__links[\s\S]*?href="https:\/\/example\.com\/demo\/">Playground</);
+  assert.ok(!page('plain/index.html').includes('example.com'));
+});

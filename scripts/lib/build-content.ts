@@ -1,6 +1,6 @@
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, posix } from 'node:path';
-import { parseManifest, type Manifest, type ProjectEntry } from './manifest.ts';
+import { parseManifest, resolveSite, type Manifest, type ProjectEntry, type SiteLink } from './manifest.ts';
 import { renderMarkdown, stripReadmeHeader, type LinkContext } from './markdown.ts';
 import { toReleases, type Release } from './releases.ts';
 import type { Source } from './source.ts';
@@ -28,9 +28,11 @@ export type ProjectContent = {
   /** Newest first; latest === releases[0]. */
   releases: Release[];
   docs: DocPage[];
+  /** The project's own website; projects.yml's `site` wins over the manifest's. */
+  site: SiteLink | null;
 };
 
-export type ProjectSummary = Pick<ProjectContent, 'slug' | 'repo' | 'manifest' | 'markUrl' | 'latest'> & { hasDocs: boolean };
+export type ProjectSummary = Pick<ProjectContent, 'slug' | 'repo' | 'manifest' | 'markUrl' | 'latest' | 'site'> & { hasDocs: boolean };
 
 export type BuildOptions = { outDir: string; publicDir: string; base: string; log?: (msg: string) => void };
 
@@ -77,6 +79,13 @@ export async function buildProjectContent(entry: ProjectEntry, source: Source, o
     fromFallback = true;
   } else {
     throw new Error(`${at}: no plainbytes.yml and no fallback in projects.yml`);
+  }
+
+  // Site link: projects.yml can set it before a release carries it in the manifest.
+  const site = resolveSite(entry.site ?? manifest.site);
+  const manifestSite = resolveSite(manifest.site);
+  if (entry.site && !fromFallback && manifestSite?.url === site?.url && manifestSite?.label === site?.label) {
+    log(`${repo}: manifest has the same site, site in projects.yml can be removed`);
   }
 
   const defaultBranch = await source.defaultBranch(repo);
@@ -134,7 +143,7 @@ export async function buildProjectContent(entry: ProjectEntry, source: Source, o
     await write(join(opts.publicDir, '_projects', slug, img), await need(img, `image ${img}`));
   }
 
-  const content: ProjectContent = { slug, repo, defaultBranch, fromFallback, manifest, markUrl, latest: releases[0], releases, docs };
+  const content: ProjectContent = { slug, repo, defaultBranch, fromFallback, manifest, markUrl, latest: releases[0], releases, docs, site };
   await write(join(projectDir, 'project.json'), JSON.stringify(content, null, 2));
   const n = (c: number, w: string) => `${c} ${w}${c === 1 ? "" : "s"}`;
   log(`${repo}: ${tag}, ${n(releases.length, "release")}, ${n(docs.length, "docs page")}${fromFallback ? ' (fallback metadata)' : ''}`);
@@ -147,7 +156,7 @@ export async function buildAll(entries: ProjectEntry[], source: Source, opts: Bu
   const summaries: ProjectSummary[] = [];
   for (const entry of entries) {
     const p = await buildProjectContent(entry, source, opts);
-    summaries.push({ slug: p.slug, repo: p.repo, manifest: p.manifest, markUrl: p.markUrl, latest: p.latest, hasDocs: p.docs.length > 0 });
+    summaries.push({ slug: p.slug, repo: p.repo, manifest: p.manifest, markUrl: p.markUrl, latest: p.latest, site: p.site, hasDocs: p.docs.length > 0 });
   }
   await write(join(opts.outDir, 'projects.json'), JSON.stringify(summaries, null, 2));
 }

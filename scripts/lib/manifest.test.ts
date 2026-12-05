@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseManifest, parseProjectsFile, packageUrl } from './manifest.ts';
+import { parseManifest, parseProjectsFile, packageUrl, resolveSite } from './manifest.ts';
 
 test('parses minimal manifest', () => {
   const m = parseManifest('name: Demo\nsummary: A demo.\n', 'demo@v1');
@@ -58,4 +58,30 @@ test('docs pages must be markdown', () => {
 test('site: mark is allowed only as a plain public path', () => {
   assert.equal(parseManifest('name: D\nsummary: S\nmark: site:marks/x.png\n', 'x').mark, 'site:marks/x.png');
   assert.throws(() => parseManifest('name: D\nsummary: S\nmark: site:../x.png\n', 'x'), /path/i);
+});
+
+test('site accepts a URL or { url, label }', () => {
+  assert.equal(parseManifest('name: D\nsummary: S\nsite: https://example.com/d/\n', 'x').site, 'https://example.com/d/');
+  assert.deepEqual(parseManifest('name: D\nsummary: S\nsite: { url: "https://example.com/", label: Catalogue }\n', 'x').site,
+    { url: 'https://example.com/', label: 'Catalogue' });
+});
+
+test('site must be https and has no unknown keys', () => {
+  for (const bad of ['http://example.com/', '/PlainBytes.Ui/', 'javascript:alert(1)', 'example.com']) {
+    assert.throws(() => parseManifest(`name: D\nsummary: S\nsite: "${bad}"\n`, 'x'), /site.*https/, bad);
+  }
+  assert.throws(() => parseManifest('name: D\nsummary: S\nsite: { url: "https://example.com/", text: X }\n', 'x'), /text/);
+});
+
+test('resolveSite defaults the label to Website', () => {
+  assert.deepEqual(resolveSite('https://example.com/'), { url: 'https://example.com/', label: 'Website' });
+  assert.deepEqual(resolveSite({ url: 'https://example.com/' }), { url: 'https://example.com/', label: 'Website' });
+  assert.deepEqual(resolveSite({ url: 'https://example.com/', label: 'Catalogue' }), { url: 'https://example.com/', label: 'Catalogue' });
+  assert.equal(resolveSite(undefined), null);
+});
+
+test('projects.yml entries can set site', () => {
+  const [e] = parseProjectsFile('- repo: A/x\n  site: https://example.com/x/\n');
+  assert.equal(e.site, 'https://example.com/x/');
+  assert.throws(() => parseProjectsFile('- repo: A/x\n  site: http://example.com/\n'), /site/);
 });

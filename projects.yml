@@ -1,6 +1,8 @@
 # Projects shown on the site, in display order.
 # `fallback` is used only while the project has no plainbytes.yml at its latest release tag.
 # It follows the same schema (templates/plainbytes.schema.json). A manifest in the repo wins completely.
+# `site` links the project's own website (a URL, or { url, label }). Unlike `fallback`, it wins over the
+# manifest's `site`, so it can show before a release carries it. The build says when it can be removed.
 
 - repo: PlainBytes/whip-hand
   slug: whip-hand
@@ -33,3 +35,4 @@
 
 - repo: PlainBytes/PlainBytes.Ui
   slug: ui
+  site: { url: https://plainbytes.github.io/PlainBytes.Ui/, label: Catalogue }
