@@ -80,7 +80,7 @@ img { max-width: 100%; height: auto; }
 .prose img { border: var(--hairline) solid var(--line); }
 .prose code { font-family: var(--font-mono); font-size: 0.9em; }
 .prose :not(pre) > code { padding: 1px 5px; background: var(--surface-sunken); }
-.prose pre { --c: var(--chamfer-m); --r: calc(var(--c) * var(--slope)); padding: var(--space-4); overflow-x: auto; font: var(--type-code-weight) var(--type-code-size)/var(--type-code-line-height) var(--type-code-family); clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--r), 100% 100%, 0 100%); }
+.prose pre { padding: var(--space-4); overflow-x: auto; border-radius: var(--radius-m); font: var(--type-code-weight) var(--type-code-size)/var(--type-code-line-height) var(--type-code-family); }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; font: var(--type-body-small-weight) var(--type-body-small-size)/var(--type-body-small-line-height) var(--type-body-small-family); }
 .prose th, .prose td { padding: var(--space-2) var(--space-3); border-bottom: var(--hairline) solid var(--line); text-align: left; }
 .prose th { font: var(--type-label-weight) var(--type-label-size)/var(--type-label-line-height) var(--type-label-family); }
