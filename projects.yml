@@ -30,3 +30,6 @@
 
 - repo: PlainBytes/PlainBytes.Marketplace
   slug: marketplace
+
+- repo: PlainBytes/PlainBytes.Ui
+  slug: ui

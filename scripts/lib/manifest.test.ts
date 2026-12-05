@@ -39,8 +39,8 @@ test('packageUrl nuget and npm', () => {
 
 test('projects.yml parses', () => {
   const e = parseProjectsFile(readFileSync(new URL('../../projects.yml', import.meta.url), 'utf8'));
-  assert.deepEqual(e.map((x) => x.slug), ['whip-hand', 'mediation', 'system-extensions', 'marketplace']);
-  assert.ok(e.filter((x) => x.slug !== 'marketplace').every((x) => x.fallback), 'projects without a released manifest need a fallback');
+  assert.deepEqual(e.map((x) => x.slug), ['whip-hand', 'mediation', 'system-extensions', 'marketplace', 'ui']);
+  assert.ok(e.filter((x) => !['marketplace', 'ui'].includes(x.slug)).every((x) => x.fallback), 'projects without a released manifest need a fallback');
 });
 
 test('rejects paths that escape the repo', () => {
