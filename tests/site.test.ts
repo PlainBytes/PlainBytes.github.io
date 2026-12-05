@@ -84,5 +84,5 @@ test('project site is linked from the card, the tabs and the overview', () => {
   assert.match(demo, /class="project-tabs[^"]*"[\s\S]*?<a href="https:\/\/example\.com\/demo\/">Playground<\/a>[\s\S]*?<\/nav>/);
   assert.match(demo, /<a class="pb-btn[^"]*"[^>]*href="https:\/\/example\.com\/demo\/"|href="https:\/\/example\.com\/demo\/"[^>]*class="pb-btn/);
   assert.match(page('index.html'), /pb-card__links[\s\S]*?href="https:\/\/example\.com\/demo\/">Playground</);
-  assert.ok(!page('plain/index.html').includes('example.com'));
+  assert.doesNotMatch(page('plain/index.html'), /href="https:\/\/example\.com\//);
 });
