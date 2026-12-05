@@ -37,6 +37,8 @@ Each project describes itself with a `plainbytes.yml` at its repo root. Start fr
 
 Only `name` and `summary` are required. Only docs pages listed under `docs:` are published, so internal notes can live anywhere in the repo.
 
+A project with its own website (a catalogue, a playground) sets `site:` to its URL, or to `{ url, label }` to name the link (the default is "Website"). The site links to it from the project's card, tabs and overview. A `site:` on the project's entry in `projects.yml` overrides it, so the link can show before the next release.
+
 ## Adding a project
 
 1. Add an entry to `projects.yml` (with a `fallback` until the project has its own `plainbytes.yml`).

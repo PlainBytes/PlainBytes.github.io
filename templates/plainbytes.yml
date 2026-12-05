@@ -15,6 +15,9 @@ package:
   registry: nuget                   # nuget | npm
   id: PlainBytes.Mediation.Mediator
 mark: assets/mark.png               # repo path to a square project mark (PNG or SVG)
+site:                               # the project's own website, if it has one
+  url: https://plainbytes.github.io/PlainBytes.Mediation/   # https only; a bare URL also works
+  label: Samples                    # optional link text; defaults to "Website"
 
 # Docs pages, in sidebar order. Only these files are published.
 # The first one is the docs landing page.

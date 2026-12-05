@@ -11,7 +11,8 @@ export function getStaticPaths() {
 }
 
 const project = loadProject(Astro.params.project);
-const { manifest, latest, slug } = project;
+const { manifest, latest, slug, site } = project;
+const hasDocs = project.docs.length > 0;
 const pkg = packageUrl(manifest.package);
 const readme = readHtml(slug, 'readme.html');
 ---
@@ -20,8 +21,9 @@ const readme = readHtml(slug, 'readme.html');
     <p class="overview__lead">{manifest.summary}</p>
     {manifest.install && <div class="overview__install"><InstallLine command={manifest.install} /></div>}
     <div class="overview__actions">
-      {project.docs.length > 0 && <Button href={url(`${slug}/docs/`)} variant="primary">Read the docs</Button>}
-      {!manifest.install && <Button href={latest.url} variant={project.docs.length > 0 ? 'secondary' : 'primary'}>Download {latest.tag}</Button>}
+      {hasDocs && <Button href={url(`${slug}/docs/`)} variant="primary">Read the docs</Button>}
+      {site && <Button href={site.url} variant={hasDocs ? 'secondary' : 'primary'}>{site.label}</Button>}
+      {!manifest.install && <Button href={latest.url} variant={hasDocs || site ? 'secondary' : 'primary'}>Download {latest.tag}</Button>}
       <Button href={url(`${slug}/changelog/`)} variant="secondary">Read the changelog</Button>
       {pkg && <Button href={pkg} variant="secondary">View on {manifest.package?.registry === 'nuget' ? 'NuGet' : 'npm'}</Button>}
       <Button href={`https://github.com/${project.repo}`} variant="ghost">View on GitHub</Button>

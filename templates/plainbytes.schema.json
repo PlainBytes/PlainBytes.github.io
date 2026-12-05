@@ -76,6 +76,33 @@
           }
         ]
       }
+    },
+    "site": {
+      "description": "The project's own website, linked from its card and page",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^https:\\/\\/"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "pattern": "^https:\\/\\/"
+            },
+            "label": {
+              "description": "Link text, e.g. \"Catalogue\"; defaults to \"Website\"",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "additionalProperties": false
+        }
+      ]
     }
   },
   "required": [

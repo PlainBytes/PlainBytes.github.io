@@ -24,6 +24,7 @@ const pkg = packageUrl(manifest.package);
     </div>
     <nav class="pb-card__links" aria-label={`${manifest.name} links`}>
       {project.hasDocs && <a href={url(`${project.slug}/docs/`)}>Docs</a>}
+      {project.site && <a href={project.site.url}>{project.site.label}</a>}
       <a href={url(`${project.slug}/changelog/`)}>Changelog</a>
       {pkg && <a href={pkg}>{manifest.package?.registry === 'nuget' ? 'NuGet' : 'npm'}</a>}
       <a href={`https://github.com/${project.repo}`}>GitHub</a>

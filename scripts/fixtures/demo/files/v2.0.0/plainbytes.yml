@@ -4,6 +4,7 @@ language: TypeScript
 install: npm install @plainbytes/demo
 package: { registry: npm, id: "@plainbytes/demo" }
 mark: assets/mark.png
+site: { url: "https://example.com/demo/", label: Playground }
 docs:
   - docs/index.md
   - docs/getting-started.md

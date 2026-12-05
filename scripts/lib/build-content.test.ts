@@ -122,3 +122,18 @@ test('docs pages that map to the same page fail', async () => {
   const dup = 'name: Demo\nsummary: S\ndocs:\n  - docs/index.md\n  - docs/getting-started.md\n  - getting-started.md\n';
   await assert.rejects(buildProjectContent(demo, withFile('plainbytes.yml', dup), dirs()), /getting-started\.md.*same page/);
 });
+
+test('site link comes from the manifest, projects.yml overrides it', async () => {
+  assert.deepEqual((await buildProjectContent(demo, source, dirs())).site, { url: 'https://example.com/demo/', label: 'Playground' });
+  const logs: string[] = [];
+  const over = await buildProjectContent({ ...demo, site: 'https://example.com/other/' }, source, { ...dirs(), log: (m) => logs.push(m) });
+  assert.deepEqual(over.site, { url: 'https://example.com/other/', label: 'Website' });
+  assert.ok(!logs.some((m) => m.includes('site in projects.yml')));
+  await buildProjectContent({ ...demo, site: { url: 'https://example.com/demo/', label: 'Playground' } }, source, { ...dirs(), log: (m) => logs.push(m) });
+  assert.ok(logs.some((m) => m.includes('site in projects.yml can be removed')));
+});
+
+test('no site link without one, override works with a fallback', async () => {
+  assert.equal((await buildProjectContent(plain, source, dirs())).site, null);
+  assert.deepEqual((await buildProjectContent({ ...plain, site: 'https://example.com/p/' }, source, dirs())).site, { url: 'https://example.com/p/', label: 'Website' });
+});
