@@ -2,8 +2,9 @@
 import Footer from '../components/Footer.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { url } from '../lib/url.ts';
-import '../styles/tokens.css';
-import '../styles/components.css';
+import '@plainbytes/ui/fonts.css';
+import '@plainbytes/ui/tokens.css';
+import '@plainbytes/ui/components.css';
 import '../styles/site.css';
 
 interface Props { title: string; description?: string }
@@ -26,9 +27,6 @@ const ogImage = new URL(url('logo.png'), Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap" />
   </head>
   <body class="pb">
     <SiteHeader />

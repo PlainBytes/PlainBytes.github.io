@@ -18,6 +18,10 @@ npm run typecheck
 
 `npm run build` = `npm run fetch` (writes `.content/` and `public/_projects/`, both git-ignored) + `astro build` (writes `dist/`).
 
+## Styles
+
+The look comes from [`@plainbytes/ui`](https://www.npmjs.com/package/@plainbytes/ui): `src/layouts/Base.astro` imports its `fonts.css`, `tokens.css` and `components.css`. `src/styles/site.css` holds site layout only. To change a token or a component, change it in PlainBytes.Ui and bump the package here; don't override it locally.
+
 ## How content flows
 
 1. `projects.yml` lists the repos to show, in order.
