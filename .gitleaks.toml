@@ -3,5 +3,5 @@
 useDefault = true
 
 [[allowlists]]
-description = "plainbytes-style vendor manifest: SHA-256 hashes of the vendored files, not secrets"
+description = "Former plainbytes-style vendor manifest (still in git history): SHA-256 hashes of vendored files, not secrets"
 paths = ['''(^|/)\.plainbytes-style\.json$''']

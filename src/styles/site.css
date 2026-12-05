@@ -1,4 +1,4 @@
-/* Page layout. Component looks live in components.css; values in tokens.css. */
+/* Site layout only. Tokens, components and fonts come from @plainbytes/ui; change them there, not here. */
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
