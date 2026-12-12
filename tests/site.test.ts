@@ -32,7 +32,7 @@ test('no root-absolute links under a base path', () => {
   const bad: string[] = [];
   for (const file of htmlFiles(dist)) {
     const html = readFileSync(file, 'utf8');
-    for (const m of html.matchAll(/\s(href|src|srcset)="([^"]*)"/g)) {
+    for (const m of html.matchAll(/\s(href|src|srcset|data-bundle|data-base-url)="([^"]*)"/g)) {
       const urls = m[1] === 'srcset' ? m[2].split(',').map((s) => s.trim().split(/\s+/)[0]) : [m[2]];
       for (const u of urls) if (u.startsWith('/') && !u.startsWith('//') && !u.startsWith('/preview/')) bad.push(`${file.slice(dist.length)}: ${u}`);
     }
@@ -141,4 +141,19 @@ test('home page is indexed as PlainBytes projects', async () => {
   const home = (await searchIndex('fixture')).find((r) => r.url === '/preview/');
   assert.ok(home);
   assert.deepEqual(home.filters, { project: ['PlainBytes'], type: ['Projects'] });
+});
+
+test('every page header has the search box on the base path, with nothing to merge', () => {
+  for (const file of htmlFiles(dist)) {
+    const html = readFileSync(file, 'utf8');
+    const header = html.match(/<header class="pb-header[\s\S]*?<\/header>/)?.[0] ?? '';
+    const box = header.match(/<div class="pb-search[^"]*"[^>]*>/)?.[0];
+    assert.ok(box, `${file.slice(dist.length)}: no search box`);
+    assert.match(box, /\sdata-pb-search[\s>]/);
+    assert.match(box, /\sdata-bundle="\/preview\/pagefind\/"/);
+    // No fixture project publishes a search index.
+    assert.doesNotMatch(box, /data-merge/);
+    assert.match(header, /<label class="pb-search__label" for="site-search">Search PlainBytes<\/label>/);
+    assert.match(header, /<input class="pb-search__input" id="site-search" type="search" placeholder="Search"/);
+  }
 });

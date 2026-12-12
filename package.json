@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
-    "@plainbytes/ui": "0.2.0",
+    "@plainbytes/ui": "0.3.0",
     "@shikijs/rehype": "4.6.0",
     "astro": "7.4.13",
     "rehype-raw": "7.0.0",

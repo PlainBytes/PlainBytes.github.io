@@ -1,13 +1,24 @@
 ---
+import { loadProjects } from '../lib/content.ts';
+import { mergeList } from '../lib/search.ts';
 import { url } from '../lib/url.ts';
 
 interface Props { current?: 'projects' }
 const { current } = Astro.props;
+const merge = mergeList(loadProjects());
 ---
 <header class="pb-header wrap">
   <a class="pb-header__brand" href={url('')}><img src={url('logo.png')} alt="" width="30" height="30" />PlainBytes</a>
+  <div class="pb-search site-search" data-pb-search data-bundle={url('pagefind/')} data-merge={merge}>
+    <label class="pb-search__label" for="site-search">Search PlainBytes</label>
+    <input class="pb-search__input" id="site-search" type="search" placeholder="Search" />
+    <kbd class="pb-search__key" aria-hidden="true">/</kbd>
+  </div>
   <nav aria-label="Site">
     <a href={url('#projects')} aria-current={current === 'projects' ? 'page' : undefined}>Projects</a>
     <a href="https://github.com/PlainBytes">GitHub</a>
   </nav>
 </header>
+<script>
+  import '@plainbytes/ui/search.js';
+</script>
