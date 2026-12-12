@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { buildAll } from './lib/build-content.ts';
 import { parseProjectsFile } from './lib/manifest.ts';
+import { findSearchIndex } from './lib/search-index.ts';
 import { FixtureSource, GitHubSource, type Source } from './lib/source.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -37,6 +38,9 @@ async function main(): Promise<void> {
     publicDir: `${root}public`,
     base: process.env.SITE_BASE ?? '/',
     log: (m) => console.log(m),
+    // Fixtures stay offline: no project gets a search index.
+    findSearchIndex: fixtures ? undefined : (project, siteUrl) =>
+      findSearchIndex(project, siteUrl, { origin: process.env.SITE_URL ?? 'https://plainbytes.github.io' }),
   });
   console.log(`Content for ${entries.length} projects written to .content/${fixtures ? ' (fixtures)' : ''}`);
 }

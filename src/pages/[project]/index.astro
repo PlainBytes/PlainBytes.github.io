@@ -16,11 +16,11 @@ const hasDocs = project.docs.length > 0;
 const pkg = packageUrl(manifest.package);
 const readme = readHtml(slug, 'readme.html');
 ---
-<Project project={project} current="overview" title={`${manifest.name} · PlainBytes`}>
-  <div class="overview wrap">
+<Project project={project} current="overview" title={`${manifest.name} · PlainBytes`} searchTitle={manifest.name}>
+  <div class="overview wrap" data-pagefind-body>
     <p class="overview__lead">{manifest.summary}</p>
     {manifest.install && <div class="overview__install"><InstallLine command={manifest.install} /></div>}
-    <div class="overview__actions">
+    <div class="overview__actions" data-pagefind-ignore>
       {hasDocs && <Button href={url(`${slug}/docs/`)} variant="primary">Read the docs</Button>}
       {site && <Button href={site.url} variant={hasDocs ? 'secondary' : 'primary'}>{site.label}</Button>}
       {!manifest.install && <Button href={latest.url} variant={hasDocs || site ? 'secondary' : 'primary'}>Download {latest.tag}</Button>}

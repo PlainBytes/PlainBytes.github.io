@@ -32,9 +32,20 @@ export type ProjectContent = {
   site: SiteLink | null;
 };
 
-export type ProjectSummary = Pick<ProjectContent, 'slug' | 'repo' | 'manifest' | 'markUrl' | 'latest' | 'site'> & { hasDocs: boolean };
+export type ProjectSummary = Pick<ProjectContent, 'slug' | 'repo' | 'manifest' | 'markUrl' | 'latest' | 'site'> & {
+  hasDocs: boolean;
+  /** URL of the Pagefind bundle the project's own site publishes, for the site search to merge. */
+  searchIndex?: string;
+};
 
-export type BuildOptions = { outDir: string; publicDir: string; base: string; log?: (msg: string) => void };
+export type BuildOptions = {
+  outDir: string;
+  publicDir: string;
+  base: string;
+  log?: (msg: string) => void;
+  /** Finds the search index of a project's site (see search-index.ts); left out, no project gets one. */
+  findSearchIndex?: (project: string, siteUrl: string) => Promise<string | null>;
+};
 
 function docPagePath(source: string): string {
   return source.replace(/^docs\//, '').replace(/\.md$/i, '');
@@ -153,10 +164,15 @@ export async function buildProjectContent(entry: ProjectEntry, source: Source, o
 export async function buildAll(entries: ProjectEntry[], source: Source, opts: BuildOptions): Promise<void> {
   await rm(opts.outDir, { recursive: true, force: true });
   await rm(join(opts.publicDir, '_projects'), { recursive: true, force: true });
-  const summaries: ProjectSummary[] = [];
-  for (const entry of entries) {
-    const p = await buildProjectContent(entry, source, opts);
-    summaries.push({ slug: p.slug, repo: p.repo, manifest: p.manifest, markUrl: p.markUrl, latest: p.latest, site: p.site, hasDocs: p.docs.length > 0 });
-  }
+  const projects: ProjectContent[] = [];
+  for (const entry of entries) projects.push(await buildProjectContent(entry, source, opts));
+  const find = opts.findSearchIndex;
+  const summaries = await Promise.all(projects.map(async (p): Promise<ProjectSummary> => {
+    const searchIndex = find && p.site ? await find(p.repo, p.site.url) : null;
+    return {
+      slug: p.slug, repo: p.repo, manifest: p.manifest, markUrl: p.markUrl, latest: p.latest, site: p.site, hasDocs: p.docs.length > 0,
+      ...(searchIndex ? { searchIndex } : {}),
+    };
+  }));
   await write(join(opts.outDir, 'projects.json'), JSON.stringify(summaries, null, 2));
 }

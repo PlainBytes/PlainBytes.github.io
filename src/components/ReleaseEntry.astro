@@ -14,7 +14,7 @@ const { release, latest } = Astro.props;
   <div class="pb-release__body">
     {release.name && <h3>{release.name}</h3>}
     <div class="prose" set:html={release.html} />
-    <p class="pb-release__links">
+    <p class="pb-release__links" data-pagefind-ignore>
       <a href={release.url}>Release on GitHub</a>
       {release.compareUrl && <a href={release.compareUrl}>Compare with previous</a>}
     </p>

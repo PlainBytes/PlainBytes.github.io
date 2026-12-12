@@ -17,12 +17,12 @@ const pkg = packageUrl(manifest.package);
       <h3 class="pb-card__name"><a href={url(`${project.slug}/`)}>{manifest.name}</a></h3>
     </div>
     <p class="pb-card__desc">{manifest.summary}</p>
-    <div class="pb-card__meta">
+    <div class="pb-card__meta" data-pagefind-ignore>
       {manifest.language && <span class="pb-card__lang"><span class="pb-rhombus"></span>{manifest.language}</span>}
       <VersionChip tag={latest.tag} />
       <span>{formatDate(latest.date)}</span>
     </div>
-    <nav class="pb-card__links" aria-label={`${manifest.name} links`}>
+    <nav class="pb-card__links" data-pagefind-ignore aria-label={`${manifest.name} links`}>
       {project.hasDocs && <a href={url(`${project.slug}/docs/`)}>Docs</a>}
       {project.site && <a href={project.site.url}>{project.site.label}</a>}
       <a href={url(`${project.slug}/changelog/`)}>Changelog</a>

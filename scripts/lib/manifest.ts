@@ -37,7 +37,7 @@ export const ManifestSchema = z.strictObject({
   package: PackageSchema.optional(),
   mark: MarkPath.optional().describe('Repo path to a square project mark'),
   docs: z.array(DocEntrySchema).min(1).optional().describe('Docs pages in sidebar order; only these are published'),
-  site: SiteSchema.optional().describe("The project's own website, linked from its card and page"),
+  site: SiteSchema.optional().describe("The project's own website, linked from its card and page. Link the tool page itself (e.g. .../components/), not a landing page; a Pagefind index at its pagefind/ or a parent's joins the site search"),
 });
 
 export type Manifest = z.infer<typeof ManifestSchema>;

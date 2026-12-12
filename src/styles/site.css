@@ -19,6 +19,13 @@ img { max-width: 100%; height: auto; }
 /* Header and footer */
 .pb-header { flex-wrap: wrap; row-gap: var(--space-2); }
 .pb .pb-header__brand { color: var(--ink); }
+/* Search sits right, before the nav; on narrow screens it takes its own row under the brand and nav. */
+.site-search { flex: 0 1 300px; margin-left: auto; }
+.pb-header .site-search ~ nav { margin-left: 0; }
+@media (max-width: 640px) {
+  .site-search { order: 1; flex-basis: 100%; }
+  .pb-header .site-search ~ nav { margin-left: auto; }
+}
 .site-footer { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-16); padding-block: var(--space-6); border-top: var(--hairline) solid var(--line); font: var(--type-body-small-weight) var(--type-body-small-size)/var(--type-body-small-line-height) var(--type-body-small-family); color: var(--ink-muted); }
 
 /* Headings */
