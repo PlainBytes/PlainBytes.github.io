@@ -37,7 +37,7 @@ Each project describes itself with a `plainbytes.yml` at its repo root. Start fr
 
 Only `name` and `summary` are required. Only docs pages listed under `docs:` are published, so internal notes can live anywhere in the repo.
 
-A project with its own website (a catalogue, a playground) sets `site:` to its URL, or to `{ url, label }` to name the link (the default is "Website"). The site links to it from the project's card, tabs and overview. A `site:` on the project's entry in `projects.yml` overrides it, so the link can show before the next release.
+A project with its own website (a catalogue, a playground) sets `site:` to its URL, or to `{ url, label }` to name the link (the default is "Website"). The site links to it from the project's card, tabs and overview. A `site:` on the project's entry in `projects.yml` overrides it, so the link can show before the next release. If that site is on this site's origin and publishes a Pagefind index (`pagefind/` at the link's path or a parent, below the root), the fetch records it as the project's `searchIndex` for the site search to merge. A site that can't be reached is skipped with a warning.
 
 ## Adding a project
 

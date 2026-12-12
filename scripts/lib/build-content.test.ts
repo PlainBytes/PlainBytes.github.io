@@ -137,3 +137,18 @@ test('no site link without one, override works with a fallback', async () => {
   assert.equal((await buildProjectContent(plain, source, dirs())).site, null);
   assert.deepEqual((await buildProjectContent({ ...plain, site: 'https://example.com/p/' }, source, dirs())).site, { url: 'https://example.com/p/', label: 'Website' });
 });
+
+test('buildAll records the search index of projects with a site', async () => {
+  const opts = dirs();
+  const asked: string[] = [];
+  await buildAll([demo, plain], source, {
+    ...opts,
+    findSearchIndex: async (project, siteUrl) => {
+      asked.push(`${project} ${siteUrl}`);
+      return 'https://example.com/demo/pagefind/';
+    },
+  });
+  assert.deepEqual(asked, ['PlainBytes/demo https://example.com/demo/']);
+  const list = JSON.parse(readFileSync(join(opts.outDir, 'projects.json'), 'utf8')) as ProjectSummary[];
+  assert.deepEqual(list.map((p) => [p.slug, p.searchIndex]), [['demo', 'https://example.com/demo/pagefind/'], ['plain', undefined]]);
+});
