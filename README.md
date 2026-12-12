@@ -16,7 +16,7 @@ npm test               # unit tests + a full fixture build checked under a /prev
 npm run typecheck
 ```
 
-`npm run build` = `npm run fetch` (writes `.content/` and `public/_projects/`, both git-ignored) + `astro build` (writes `dist/`).
+`npm run build` = `npm run fetch` (writes `.content/` and `public/_projects/`, both git-ignored) + `astro build` (writes `dist/`) + `scripts/pagefind.ts` (writes the search index to `dist/pagefind/`). `npm run dev` has no search index.
 
 ## Styles
 

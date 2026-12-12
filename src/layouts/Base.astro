@@ -7,8 +7,10 @@ import '@plainbytes/ui/tokens.css';
 import '@plainbytes/ui/components.css';
 import '../styles/site.css';
 
-interface Props { title: string; description?: string }
-const { title, description = 'Small, open libraries and tools from PlainBytes.' } = Astro.props;
+/** Pagefind result title and filters. Only pages that also mark content with data-pagefind-body are indexed. */
+export interface SearchMeta { title: string; project: string; type: string }
+interface Props { title: string; description?: string; search?: SearchMeta }
+const { title, description = 'Small, open libraries and tools from PlainBytes.', search } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(url('logo.png'), Astro.site);
 ---
@@ -27,6 +29,9 @@ const ogImage = new URL(url('logo.png'), Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    {search && <meta data-pagefind-meta="title[content]" content={search.title} />}
+    {search && <meta data-pagefind-filter="project[content]" content={search.project} />}
+    {search && <meta data-pagefind-filter="type[content]" content={search.type} />}
   </head>
   <body class="pb">
     <SiteHeader />

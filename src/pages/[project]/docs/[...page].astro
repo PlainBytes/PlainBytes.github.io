@@ -17,11 +17,11 @@ const project = loadProject(Astro.params.project);
 const doc = project.docs.find((d) => d.path === path)!;
 const html = readHtml(project.slug, `docs/${path || 'index'}.html`);
 ---
-<Project project={project} current="docs" title={`${doc.title} · ${project.manifest.name} docs · PlainBytes`}>
+<Project project={project} current="docs" title={`${doc.title} · ${project.manifest.name} docs · PlainBytes`} searchTitle={doc.title}>
   <div class="docs wrap">
     <DocsNav project={project} currentPath={path} />
     <div>
-      <article class="prose" set:html={html} />
+      <article class="prose" set:html={html} data-pagefind-body />
       <DocsPager project={project} currentPath={path} />
       <p class="docs-note">
         <span>Docs for {project.latest.tag}</span>

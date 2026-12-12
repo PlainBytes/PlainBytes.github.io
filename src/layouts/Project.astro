@@ -5,8 +5,15 @@ import type { ProjectContent } from '../lib/content.ts';
 import { url } from '../lib/url.ts';
 import Base from './Base.astro';
 
-interface Props { project: ProjectContent; current: 'overview' | 'docs' | 'changelog'; title: string }
-const { project, current, title } = Astro.props;
+interface Props {
+  project: ProjectContent;
+  current: 'overview' | 'docs' | 'changelog';
+  title: string;
+  /** Result title in search; the project and type filters come from the project and the tab. */
+  searchTitle: string;
+}
+const { project, current, title, searchTitle } = Astro.props;
+const searchType = { overview: 'Overview', docs: 'Docs', changelog: 'Changelog' }[current];
 const { manifest, latest, slug } = project;
 const tabs = [
   { id: 'overview', label: 'Overview', href: url(`${slug}/`) },
@@ -14,7 +21,7 @@ const tabs = [
   { id: 'changelog', label: 'Changelog', href: url(`${slug}/changelog/`) },
 ];
 ---
-<Base title={title} description={manifest.summary}>
+<Base title={title} description={manifest.summary} search={{ title: searchTitle, project: manifest.name, type: searchType }}>
   <div class="project-head wrap">
     <img class="project-head__mark" src={url(project.markUrl ?? 'logo.png')} alt="" width="56" height="56" />
     <div class="project-head__text">

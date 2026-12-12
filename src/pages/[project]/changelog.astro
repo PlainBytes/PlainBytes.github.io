@@ -9,8 +9,8 @@ export function getStaticPaths() {
 
 const project = loadProject(Astro.params.project);
 ---
-<Project project={project} current="changelog" title={`Changelog · ${project.manifest.name} · PlainBytes`}>
-  <div class="changelog wrap">
+<Project project={project} current="changelog" title={`Changelog · ${project.manifest.name} · PlainBytes`} searchTitle="Changelog">
+  <div class="changelog wrap" data-pagefind-body data-pagefind-weight="0.5">
     <h1 class="section-title">Changelog</h1>
     {project.releases.map((r, i) => <ReleaseEntry release={r} latest={i === 0} />)}
   </div>
