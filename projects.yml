@@ -35,4 +35,4 @@
 
 - repo: PlainBytes/PlainBytes.Ui
   slug: ui
-  site: { url: https://plainbytes.github.io/PlainBytes.Ui/, label: Catalogue }
+  site: { url: https://plainbytes.github.io/PlainBytes.Ui/components/, label: Catalogue }
