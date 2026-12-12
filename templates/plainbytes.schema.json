@@ -78,7 +78,7 @@
       }
     },
     "site": {
-      "description": "The project's own website, linked from its card and page",
+      "description": "The project's own website, linked from its card and page. Link the tool page itself (e.g. .../components/), not a landing page; a Pagefind index at its pagefind/ or a parent's joins the site search",
       "anyOf": [
         {
           "type": "string",
