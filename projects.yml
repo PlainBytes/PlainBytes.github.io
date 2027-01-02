@@ -36,3 +36,6 @@
 - repo: PlainBytes/PlainBytes.Ui
   slug: ui
   site: { url: https://plainbytes.github.io/PlainBytes.Ui/components/, label: Catalogue }
+
+- repo: PlainBytes/PlainBytes.LiteDB
+  slug: litedb
